@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ものとーん日記</title>
+    <title>Friend's Today</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&display=swap" rel="stylesheet">
@@ -16,6 +16,34 @@
             fontFamily: {
               sans: ['"Yusei Magic"', 'sans-serif'],
             },
+            colors: {
+              sky: {
+                50: 'var(--color-bg-base)',
+                100: 'var(--color-bg-sub)',
+                200: 'var(--color-bg-accent)',
+                300: 'var(--color-bg-accent-hover)',
+                400: 'var(--color-bg-dark)',
+              },
+              teal: {
+                400: 'var(--color-primary-light)',
+                500: 'var(--color-primary-hover)',
+                600: 'var(--color-primary)',
+                700: 'var(--color-primary-active)',
+                800: 'var(--color-primary-text)',
+              },
+              slate: {
+                50: '#f8fafc',
+                100: '#f1f5f9',
+                200: '#e2e8f0',
+                300: 'var(--color-text-disabled)',
+                400: 'var(--color-text-muted)',
+                500: 'var(--color-text-light)',
+                600: 'var(--color-text-medium)',
+                700: 'var(--color-text-main)',
+                800: 'var(--color-text-dark)',
+                900: 'var(--color-text-black)',
+              }
+            }
           }
         }
       }
@@ -31,7 +59,7 @@
 </script>
 <link rel="stylesheet" href="/index.css">
 </head>
-  <body class="bg-sky-50">
+  <body class="bg-sky-50 transition-colors duration-500">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

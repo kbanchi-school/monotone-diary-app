@@ -1,3 +1,4 @@
+
 export interface UserProfile {
   icon: string;
   birthday: string;
@@ -25,8 +26,10 @@ export interface User {
   diaries: Record<string, string>;
   profile: UserProfile;
   friends: string[];
+  blockedUsers: string[];
   exchangeDiaries: Record<string, ExchangeDiaryEntry[]>;
   notifications: Notification[];
+  theme?: string;
 }
 
 export interface AuthContextType {
@@ -43,6 +46,11 @@ export interface AuthContextType {
   addFriend: (friendUsername: string) => Promise<void>;
   addSampleUser: (sampleUser: User) => Promise<void>;
   markNotificationsAsRead: () => Promise<void>;
+  blockUser: (friendUsername: string) => Promise<void>;
+  hasSeenOnboarding: boolean;
+  completeOnboarding: () => void;
+  updateTheme: (theme: string) => Promise<void>;
+  currentTheme: string;
 }
 
 export enum Page {

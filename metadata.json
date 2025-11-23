@@ -1,5 +1,5 @@
 {
-  "name": "Monotone Diary App",
+  "name": "Friend's Today",
   "description": "モダンで優しいデザインの日記アプリケーションです。ユーザー認証、カレンダーからの日付選択、日記の作成・保存ができます。",
   "requestFramePermissions": []
 }

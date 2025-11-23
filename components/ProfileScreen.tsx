@@ -1,3 +1,4 @@
+
 import React, { useState, FormEvent, useCallback } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import Header from './Header';
@@ -5,8 +6,14 @@ import { UserProfile } from '../types';
 
 const iconOptions = ['😊', '😎', '😂', '🥰', '🥳', '😴', '🤔', '🥺'];
 
+const themeOptions = [
+  { id: 'mocha', name: 'モカ（茶・桃）', color: '#8D6E63' },
+  { id: 'soda', name: 'ソーダ（青・空）', color: '#0D9488' },
+  { id: 'matcha', name: '抹茶（緑・白）', color: '#558B2F' },
+];
+
 const ProfileScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
-  const { user, updateProfile } = useAuth();
+  const { user, updateProfile, updateTheme, currentTheme } = useAuth();
   const [profile, setProfile] = useState<UserProfile>(
     user?.profile || { icon: '😊', birthday: '', bio: '' }
   );
@@ -23,11 +30,43 @@ const ProfileScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     setProfile(prev => ({ ...prev, [field]: value }));
   };
 
+  const handleThemeChange = async (themeId: string) => {
+      await updateTheme(themeId);
+  };
+
   return (
     <div className="p-6 bg-white rounded-2xl shadow-lg space-y-6">
       <Header title="プロフィール" onBack={onBack} />
       <form onSubmit={handleSave} className="space-y-6">
-        <div className="text-center space-y-4">
+        
+        {/* Theme Selection */}
+        <div className="space-y-2">
+            <label className="text-sm font-medium text-slate-600 block">テーマカラー</label>
+            <div className="flex gap-2">
+                {themeOptions.map((theme) => (
+                    <button
+                        key={theme.id}
+                        type="button"
+                        onClick={() => handleThemeChange(theme.id)}
+                        className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all border-2 ${
+                            currentTheme === theme.id 
+                            ? 'border-teal-600 bg-sky-100 text-teal-800' 
+                            : 'border-transparent bg-slate-100 text-slate-600'
+                        }`}
+                        style={{
+                            borderColor: currentTheme === theme.id ? 'var(--color-primary)' : 'transparent',
+                            color: currentTheme === theme.id ? 'var(--color-primary)' : undefined,
+                            backgroundColor: currentTheme === theme.id ? 'var(--color-bg-sub)' : undefined
+                        }}
+                    >
+                        <span className="inline-block w-3 h-3 rounded-full mr-2" style={{ backgroundColor: theme.color }}></span>
+                        {theme.name}
+                    </button>
+                ))}
+            </div>
+        </div>
+
+        <div className="text-center space-y-4 pt-2 border-t border-sky-100">
           <label className="text-sm font-medium text-slate-600 block">アイコン</label>
           <div className="flex justify-center flex-wrap gap-2">
             {iconOptions.map(icon => (

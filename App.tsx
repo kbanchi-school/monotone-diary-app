@@ -1,3 +1,4 @@
+
 import React, { useState, useCallback } from 'react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import AuthScreen from './components/AuthScreen';
@@ -8,10 +9,11 @@ import ProfileScreen from './components/ProfileScreen';
 import FriendsScreen from './components/FriendsScreen';
 import NotificationsScreen from './components/NotificationsScreen';
 import ExchangeDiaryScreen from './components/ExchangeDiaryScreen';
+import OnboardingScreen from './components/OnboardingScreen';
 import { Page, User } from './types';
 
 const AppContent: React.FC = () => {
-  const { user, loading } = useAuth();
+  const { user, loading, hasSeenOnboarding, completeOnboarding } = useAuth();
   const [pageHistory, setPageHistory] = useState<Page[]>([Page.Home]);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedFriend, setSelectedFriend] = useState<User | null>(null);
@@ -42,7 +44,16 @@ const AppContent: React.FC = () => {
     goBack();
   }, [goBack]);
 
-  if (loading || !user) {
+  if (loading) {
+    return <div className="min-h-screen bg-sky-50 flex items-center justify-center"><div className="w-8 h-8 border-4 border-teal-500 border-t-transparent rounded-full animate-spin"></div></div>;
+  }
+
+  // Show Onboarding if user hasn't seen it
+  if (!hasSeenOnboarding) {
+    return <OnboardingScreen onComplete={completeOnboarding} />;
+  }
+
+  if (!user) {
     return <AuthScreen />;
   }
 

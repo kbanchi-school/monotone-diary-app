@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Friend's Today</title>
+    <title>Today</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&display=swap" rel="stylesheet">
@@ -32,9 +32,9 @@
                 800: 'var(--color-primary-text)',
               },
               slate: {
-                50: '#f8fafc',
-                100: '#f1f5f9',
-                200: '#e2e8f0',
+                50: 'var(--color-surface-50)',
+                100: 'var(--color-surface-100)',
+                200: 'var(--color-surface-200)',
                 300: 'var(--color-text-disabled)',
                 400: 'var(--color-text-muted)',
                 500: 'var(--color-text-light)',
@@ -59,7 +59,7 @@
 </script>
 <link rel="stylesheet" href="/index.css">
 </head>
-  <body class="bg-sky-50 transition-colors duration-500">
+  <body class="bg-sky-50 transition-colors duration-500 text-slate-700">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

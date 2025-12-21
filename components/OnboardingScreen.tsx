@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 
 interface OnboardingScreenProps {
@@ -6,7 +7,7 @@ interface OnboardingScreenProps {
 
 const slides = [
   {
-    title: "Friend's Todayへようこそ",
+    title: "Todayへようこそ",
     description: "日々の出来事をシンプルに記録できる、心落ち着く日記アプリです。\nあなたのペースで、思い出を綴りましょう。",
     icon: "📖",
     color: "bg-sky-50",

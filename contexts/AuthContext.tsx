@@ -26,6 +26,10 @@ const themes: Record<string, Record<string, string>> = {
     '--color-primary-light': '#D7CCC8',
     '--color-primary-text': '#FFFFFF',
 
+    '--color-surface-50': '#FFFAFA',
+    '--color-surface-100': '#FBE9E7',
+    '--color-surface-200': '#EFEBE9',
+
     '--color-text-main': '#4E342E',     // Dark Brown
     '--color-text-dark': '#3E2723',
     '--color-text-black': '#281A16',
@@ -47,6 +51,10 @@ const themes: Record<string, Record<string, string>> = {
     '--color-primary-light': '#2DD4BF', // Teal 400
     '--color-primary-text': '#FFFFFF',
 
+    '--color-surface-50': '#f8fafc',
+    '--color-surface-100': '#f1f5f9',
+    '--color-surface-200': '#e2e8f0',
+
     '--color-text-main': '#334155',     // Slate 700
     '--color-text-dark': '#1E293B',     // Slate 800
     '--color-text-black': '#0F172A',    // Slate 900
@@ -67,6 +75,10 @@ const themes: Record<string, Record<string, string>> = {
     '--color-primary-active': '#1B5E20',
     '--color-primary-light': '#AED581',
     '--color-primary-text': '#FFFFFF',
+
+    '--color-surface-50': '#F1F8E9',
+    '--color-surface-100': '#DCEDC8',
+    '--color-surface-200': '#C5E1A5',
 
     '--color-text-main': '#1B5E20',     // Dark Green
     '--color-text-dark': '#003300',
@@ -384,7 +396,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const updateTheme = async (theme: string) => {
     if (!user) {
-        // Just preview if not logged in (though this function is likely called from authenticated screen)
+        // Just preview if not logged in
         setCurrentTheme(theme);
         applyTheme(theme);
         return;
